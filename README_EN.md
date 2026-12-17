@@ -25,7 +25,7 @@ When you change your Mac's system time zone but still want Feishu, WeChat, and o
 
 ## Core Features
 
-![Time Traveler English interface](Assets/App-Screenshot-en.jpg)
+![Time Traveler macOS interface in English](Assets/App-Screenshot-macOS-en.png)
 
 - Choose a separate launch time zone for **Feishu, WeChat, WhatsApp, and Telegram**. Your system time zone stays unchanged or is restored automatically after launch.
 - Runs locally and is fully open source. It never uploads chat content or personal data.

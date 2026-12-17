@@ -480,6 +480,7 @@ final class ApplicationDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 }
 
+#if !DOCUMENTATION_SCREENSHOTS
 @main
 struct TimeTravelerApp: App {
     @NSApplicationDelegateAdaptor(ApplicationDelegate.self) private var delegate
@@ -492,3 +493,4 @@ struct TimeTravelerApp: App {
         .windowResizability(.contentSize)
     }
 }
+#endif
