@@ -79,7 +79,8 @@ func normalize(_ input: String, _ output: String, canvas: Int = 1024) throws {
     context.clip()
     // The approved artwork is composited onto an opaque native-size tile.
     // This keeps antialiased source alpha from shrinking small representations.
-    context.setFillColor(CGColor(gray: 1, alpha: 1))
+    // Match the night sky beneath translucent edges to avoid a white rim.
+    context.setFillColor(CGColor(red: 0.004, green: 0.016, blue: 0.08, alpha: 1))
     context.fill(tile)
     context.interpolationQuality = .high
     context.draw(cropped, in: tile)
