@@ -8,6 +8,14 @@ private let projectURL = URL(string: "https://github.com/jockerxb/Time-Traveler"
 
 struct TimeTravelerView: View {
     @ObservedObject var model: AppModel
+    // SwiftUI may downsample the largest (labelled) ICNS image even at 58 pt.
+    private static let headerIcon: NSImage = {
+        guard let icon = Bundle.main.url(forResource: "TimeTraveler", withExtension: "icns")
+            .flatMap(NSImage.init(contentsOf:)) ?? NSApplication.shared.applicationIconImage else { return NSImage() }
+        var rect = NSRect(x: 0, y: 0, width: 128, height: 128)
+        guard let image = icon.cgImage(forProposedRect: &rect, context: nil, hints: nil) else { return icon }
+        return NSImage(cgImage: image, size: rect.size)
+    }()
     @State private var pickerPresented = false
     @State private var languagePopoverPresented = false
     @State private var pendingApp: AppSpec?
@@ -42,7 +50,7 @@ struct TimeTravelerView: View {
 
     private var header: some View {
         HStack(spacing: 14) {
-            Image(nsImage: NSApplication.shared.applicationIconImage)
+            Image(nsImage: Self.headerIcon)
                 .resizable()
                 .interpolation(.high)
                 .frame(width: 58, height: 58)
