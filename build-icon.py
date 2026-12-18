@@ -13,16 +13,14 @@ normalizer = build / "normalize-icon"
 if not normalizer.exists() or normalizer.stat().st_mtime < normalizer_source.stat().st_mtime:
     subprocess.run(["/usr/bin/xcrun", "swiftc", "-O", "-module-cache-path", str(build / "module-cache"), str(normalizer_source), "-o", str(normalizer)], check=True)
 source = root / "Assets/AppIcon.png"
-small_source = root / "Assets/AppIcon-Small.png"
 normalized = build / "time-traveler-macos-standard.png"
 subprocess.run([str(normalizer), "normalize", str(source), str(normalized)], check=True)
 chunks = []
 representations = {}
 for code, size in (("icp4", 16), ("icp5", 32), ("icp6", 64), ("ic07", 128), ("ic08", 256), ("ic09", 512), ("ic10", 1024), ("ic11", 32), ("ic12", 64), ("ic13", 256), ("ic14", 512)):
     target = iconset / f"{code}.png"
-    # City labels become illegible at Dock and Finder thumbnail sizes.
-    artwork = small_source if size <= 256 else source
-    subprocess.run([str(normalizer), "resize", str(artwork), str(target), str(size)], check=True, capture_output=True)
+    # Keep the city labels in every representation; the OS picks the size.
+    subprocess.run([str(normalizer), "resize", str(source), str(target), str(size)], check=True, capture_output=True)
     png = target.read_bytes()
     chunks.append(code.encode("ascii") + struct.pack(">I", len(png) + 8) + png)
     representations[size] = png

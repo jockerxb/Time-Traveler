@@ -6,12 +6,12 @@ on:
     branches: [main]
     paths:
       - "Windows/**"
-      - "Assets/AppIcon*.png"
+      - "Assets/AppIcon.png"
       - ".github/workflows/windows.yml"
   pull_request:
     paths:
       - "Windows/**"
-      - "Assets/AppIcon*.png"
+      - "Assets/AppIcon.png"
       - ".github/workflows/windows.yml"
 
 permissions:
